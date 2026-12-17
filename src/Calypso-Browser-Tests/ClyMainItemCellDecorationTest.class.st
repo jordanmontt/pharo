@@ -105,13 +105,13 @@ ClyMainItemCellDecorationTest >> testShowsItalic [
 
 { #category : 'tests' }
 ClyMainItemCellDecorationTest >> testShowsSeveralDefinitionButtonsFirstOnTop [
-	| first second buttons |
-	first := Object new.
-	second := Object new.
-	decoration definitionButtons: { self buttonRunning: first. self buttonRunning: second }.
+	| firstActivator secondActivator activatorsFromTop |
+	firstActivator := Object new.
+	secondActivator := Object new.
+	decoration definitionButtons: { self buttonRunning: firstActivator. self buttonRunning: secondActivator }.
 	cell showDecoration: decoration.
-	buttons := cell definitionMorph submorphs collect: [ :each | each target ].
-	self assert: buttons asArray equals: { first. second }
+	activatorsFromTop := cell definitionMorph submorphs collect: [ :each | each target ].
+	self assert: activatorsFromTop asArray equals: { firstActivator. secondActivator }
 ]
 
 { #category : 'tests' }
