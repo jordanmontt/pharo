@@ -220,6 +220,12 @@ ClyMainItemCellMorph >> collapsedButton [
 ]
 
 { #category : 'decorating' }
+ClyMainItemCellMorph >> colorMeaning: aMeaning [
+
+	label color: (self colorOfMeaning: aMeaning)
+]
+
+{ #category : 'decorating' }
 ClyMainItemCellMorph >> colorOfMeaning: aMeaning [
 	"The colours of the Morphic browser. The Spec browser asks its theme instead"
 
@@ -344,7 +350,7 @@ ClyMainItemCellMorph >> showStyleOf: aRowDecoration [
 	aRowDecoration isItalic ifTrue: [ self beItalic ].
 	aRowDecoration isStruckOut ifTrue: [ self beStruckOut ].
 	aRowDecoration isSmaller ifTrue: [ self beSmaller ].
-	label color: (self colorOfMeaning: aRowDecoration colorMeaning).
+	self colorMeaning: aRowDecoration colorMeaning.
 	"Fading changes the colour of the meaning, so it comes after it"
 	aRowDecoration isFaded ifTrue: [ self beFaded ]
 ]
