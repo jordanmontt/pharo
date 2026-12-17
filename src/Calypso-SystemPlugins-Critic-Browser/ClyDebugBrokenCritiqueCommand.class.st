@@ -16,8 +16,8 @@ ClyDebugBrokenCritiqueCommand >> canBeExecuted [
 ]
 
 { #category : 'table decoration' }
-ClyDebugBrokenCritiqueCommand >> decorateTableCell: anItemCellMorph with: aMorph [
-	super decorateTableCell: anItemCellMorph with: aMorph.
+ClyDebugBrokenCritiqueCommand >> decorateTableCell: anItemCellMorph with: aRowButton [
+	super decorateTableCell: anItemCellMorph with: aRowButton.
 
 	anItemCellMorph definitionIcon: #exception
 ]

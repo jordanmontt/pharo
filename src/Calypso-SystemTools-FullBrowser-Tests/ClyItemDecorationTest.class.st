@@ -169,12 +169,14 @@ ClyItemDecorationTest >> testClassSideIsBold [
 
 { #category : 'tests' }
 ClyItemDecorationTest >> testCritiqueRowHasItsButtonsAfterTheName [
-	| critique cell buttons |
+	| critique cell buttons helps |
 	critique := ReTrivialCritique for: ClyClass1FromP1Mock >> #tag1Method1 by: ReCodeCruftLeftInMethodsRule new.
 	cell := self cellOfCritiqueRow: critique.
 	buttons := cell extraToolMorphs collect: [ :each | self commandClassOf: each ].
+	helps := cell extraToolMorphs collect: [ :each | each balloonText ].
 	self assert: cell definitionMorph isNil.
-	self assert: buttons asArray equals: { ClyBanCritiqueRuleCommand. ClyShowCritiqueDetailsCommand }
+	self assert: buttons asArray equals: { ClyBanCritiqueRuleCommand. ClyShowCritiqueDetailsCommand }.
+	self assert: helps asArray equals: { ClyBanCritiqueRuleCommand new description. ClyShowCritiqueDetailsCommand new description }
 ]
 
 { #category : 'tests' }
@@ -283,7 +285,8 @@ ClyItemDecorationTest >> testTestMethodHasTheRunButtonInFront [
 	browserItem := self browserItemOf: method.
 	ClySUnitEnvironmentPlugin new decorateBrowserItem: browserItem ofMethod: method.
 	cell := self cellOfRow: browserItem inContextDecoratedBy: ClyCommandBasedTableDecorator.
-	self assert: (self commandClassOf: cell definitionMorph) equals: ClyRunTestsFromMethodsCommand
+	self assert: (self commandClassOf: cell definitionMorph) equals: ClyRunTestsFromMethodsCommand.
+	self assert: cell definitionMorph balloonText equals: ClyRunTestsFromMethodsCommand new name
 ]
 
 { #category : 'tests' }

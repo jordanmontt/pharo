@@ -82,6 +82,12 @@ ClyMainItemCellMorph >> addBarForLabelIndentation [
 	self addMorphBack: (self emptyBarWithWidth: requiredWidth)
 ]
 
+{ #category : 'decorating' }
+ClyMainItemCellMorph >> addExtraButton: aRowButton [
+
+	^ self addExtraTool: (self buttonMorphOn: aRowButton)
+]
+
 { #category : 'accessing' }
 ClyMainItemCellMorph >> addExtraIcon: iconName [
 
@@ -284,6 +290,12 @@ ClyMainItemCellMorph >> currentExpansionButton [
 		ifFalse: [self collapsedButton]
 ]
 
+{ #category : 'decorating' }
+ClyMainItemCellMorph >> definitionButtons: rowButtons [
+
+	^ self definitionMorph: (self buttonsMorphOn: rowButtons)
+]
+
 { #category : 'accessing' }
 ClyMainItemCellMorph >> definitionIcon: iconName [
 
@@ -366,7 +378,7 @@ ClyMainItemCellMorph >> showDecoration: aRowDecoration [
 
 	self showDefinitionOf: aRowDecoration.
 	aRowDecoration extraIconNames do: [ :each | self addExtraIcon: each ].
-	aRowDecoration extraButtons do: [ :each | self addExtraTool: (self buttonMorphOn: each) ].
+	aRowDecoration extraButtons do: [ :each | self addExtraButton: each ].
 	aRowDecoration extraCheckboxes do: [ :each | self addExtraTool: (self checkboxMorphOn: each) ].
 	self showStyleOf: aRowDecoration.
 	aRowDecoration usesFullIndentation ifTrue: [ self useFullIndentation ]
@@ -379,7 +391,7 @@ ClyMainItemCellMorph >> showDefinitionOf: aRowDecoration [
 	aRowDecoration hasDefinitionCheckbox ifTrue: [
 		^ self definitionMorph: (self checkboxMorphOn: aRowDecoration definitionCheckbox) ].
 	aRowDecoration hasDefinitionButtons ifTrue: [
-		^ self definitionMorph: (self buttonsMorphOn: aRowDecoration definitionButtons) ].
+		^ self definitionButtons: aRowDecoration definitionButtons ].
 	aRowDecoration hasDefinitionIcon ifTrue: [ ^ self definitionIcon: aRowDecoration definitionIconName ]
 ]
 

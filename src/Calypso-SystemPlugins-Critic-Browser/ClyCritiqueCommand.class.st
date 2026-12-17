@@ -52,8 +52,13 @@ ClyCritiqueCommand >> critique: anObject [
 ]
 
 { #category : 'table decoration' }
-ClyCritiqueCommand >> decorateTableCell: anItemCellMorph with: aMorph [
+ClyCritiqueCommand >> decorateTableCell: anItemCellMorph with: aRowButton [
 
-	aMorph setBalloonText: self description.
-	anItemCellMorph addExtraTool: aMorph
+	anItemCellMorph addExtraButton: aRowButton
+]
+
+{ #category : 'table decoration' }
+ClyCritiqueCommand >> tableCellHelp [
+
+	^ self description
 ]
