@@ -23,11 +23,9 @@ ClyAbstractMethodTableDecorator class >> decorateMainTableCell: anItemCellMorph 
 
 { #category : 'decoration' }
 ClyAbstractMethodTableDecorator class >> decorateTableCell: anItemCellMorph of: aDataSourceItem [
-	| nameMorph |
 
-	nameMorph := anItemCellMorph label.
-	nameMorph clyAddEmphasis: TextEmphasis italic.
-	nameMorph color: (nameMorph color contrastingColorAdjustment) contrastingColorAdjustment
+	anItemCellMorph beItalic.
+	anItemCellMorph beFaded
 ]
 
 { #category : 'decoration' }

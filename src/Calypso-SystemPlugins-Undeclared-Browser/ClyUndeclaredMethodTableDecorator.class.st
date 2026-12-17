@@ -10,10 +10,8 @@ Class {
 
 { #category : 'decoration' }
 ClyUndeclaredMethodTableDecorator class >> decorateTableCell: anItemCellMorph of: aDataSourceItem [
-	| nameMorph |
 
-	nameMorph := anItemCellMorph label.
-	nameMorph color: Color red
+	anItemCellMorph colorMeaning: #problem
 ]
 
 { #category : 'testing' }
