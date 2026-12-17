@@ -1,7 +1,7 @@
 "
 I describe how a row of a browser looks, without drawing it: what is in front of its name (an icon, buttons or a checkbox), the icons, buttons and checkboxes after it, the style and colour of the name, and the indentation of the row. Decorators fill me, and each UI (the Morphic table, a Spec pane) draws me.
 
-In front of the name there is room for one thing: a new icon replaces the old one or the buttons, new buttons replace the icon, and a checkbox wins over both. Several buttons in front are shown one above the other, the first on top. After the name, the icons, then the buttons, then the checkboxes are shown, each in the order they were added; the styles add up. A button is a `ClyRowButton`. A checkbox is any object that answers `isChecked` and `checked:`. The colour is a meaning, such as `#problem`, because each UI and theme picks its own colour for it: see `colorMeanings`.
+In front of the name there is room for one thing: a new icon replaces the old one or the buttons, new buttons replace the icon, and a checkbox wins over both. Several buttons in front are shown one above the other, the first on top. After the name, the icons, then the buttons, then the checkboxes are shown, each in the order they were added; the styles add up. Each decorator adds its own icons, buttons and checkboxes after the name without knowing about the others, so they are lists, even where a row has only one today. A button is a `ClyRowButton`. A checkbox is any object that answers `isChecked` and `checked:`. The colour is a meaning, such as `#problem`, because each UI and theme picks its own colour for it: see `colorMeanings`.
 "
 Class {
 	#name : 'ClyRowDecoration',

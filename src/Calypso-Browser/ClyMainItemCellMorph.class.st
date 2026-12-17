@@ -380,7 +380,7 @@ ClyMainItemCellMorph >> showDefinitionOf: aRowDecoration [
 		^ self definitionMorph: (self checkboxMorphOn: aRowDecoration definitionCheckbox) ].
 	aRowDecoration hasDefinitionButtons ifTrue: [
 		^ self definitionMorph: (self buttonsMorphOn: aRowDecoration definitionButtons) ].
-	aRowDecoration hasDefinitionIcon ifTrue: [ self definitionIcon: aRowDecoration definitionIconName ]
+	aRowDecoration hasDefinitionIcon ifTrue: [ ^ self definitionIcon: aRowDecoration definitionIconName ]
 ]
 
 { #category : 'decorating' }

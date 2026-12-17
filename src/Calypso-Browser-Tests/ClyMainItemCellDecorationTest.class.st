@@ -110,9 +110,17 @@ ClyMainItemCellDecorationTest >> testShowsSeveralDefinitionButtonsFirstOnTop [
 	second := Object new.
 	decoration definitionButtons: { self buttonRunning: first. self buttonRunning: second }.
 	cell showDecoration: decoration.
+	buttons := cell definitionMorph submorphs collect: [ :each | each target ].
+	self assert: buttons asArray equals: { first. second }
+]
+
+{ #category : 'tests' }
+ClyMainItemCellDecorationTest >> testShowsSeveralDefinitionButtonsInAColumn [
+	| buttons |
+	decoration definitionButtons: { self buttonRunning: Object new. self buttonRunning: Object new }.
+	cell showDecoration: decoration.
 	buttons := cell definitionMorph.
-	self assert: buttons listDirection equals: #topToBottom.
-	self assert: (buttons submorphs collect: [ :each | each target ]) asArray equals: { first. second }
+	self assert: buttons listDirection equals: #topToBottom
 ]
 
 { #category : 'tests' }
