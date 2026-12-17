@@ -8,6 +8,12 @@ Class {
 	#package : 'Calypso-NavigationModel-Tests'
 }
 
+{ #category : 'helpers' }
+ClyRowDecorationTest >> buttonWithIcon: iconName [
+
+	^ ClyRowButton iconName: iconName help: 'Help' activator: Object new
+]
+
 { #category : 'checkbox' }
 ClyRowDecorationTest >> checked: aBoolean [
 ]
@@ -23,6 +29,28 @@ ClyRowDecorationTest >> setUp [
 
 	super setUp.
 	decoration := ClyRowDecoration new
+]
+
+{ #category : 'tests' }
+ClyRowDecorationTest >> testDefinitionButtonsReplaceTheIcon [
+	| up down |
+	up := self buttonWithIcon: #arrowUp.
+	down := self buttonWithIcon: #arrowDown.
+	decoration definitionIcon: #flag.
+	decoration definitionButtons: { up. down }.
+	self deny: decoration hasDefinitionIcon.
+	self assert: decoration hasDefinitionButtons.
+	self assert: decoration definitionButtons asArray equals: { up. down }
+]
+
+{ #category : 'tests' }
+ClyRowDecorationTest >> testExtraButtonsAreAllKeptInOrder [
+	| ban details |
+	ban := self buttonWithIcon: #smallCancel.
+	details := self buttonWithIcon: #smallQuestion.
+	decoration addExtraButton: ban.
+	decoration addExtraButton: details.
+	self assert: decoration extraButtons asArray equals: { ban. details }
 ]
 
 { #category : 'tests' }
@@ -77,8 +105,10 @@ ClyRowDecorationTest >> testNewDecorationIsPlain [
 
 	self deny: decoration hasDefinitionIcon.
 	self deny: decoration hasDefinitionCheckbox.
+	self deny: decoration hasDefinitionButtons.
 	self assertEmpty: decoration extraIconNames.
 	self assertEmpty: decoration extraCheckboxes.
+	self assertEmpty: decoration extraButtons.
 	self deny: decoration isBold.
 	self deny: decoration isItalic.
 	self deny: decoration isStruckOut.
@@ -86,6 +116,15 @@ ClyRowDecorationTest >> testNewDecorationIsPlain [
 	self deny: decoration isSmaller.
 	self deny: decoration usesFullIndentation.
 	self assert: decoration colorMeaning equals: #normal
+]
+
+{ #category : 'tests' }
+ClyRowDecorationTest >> testNewIconReplacesTheDefinitionButtons [
+
+	decoration definitionButtons: { self buttonWithIcon: #arrowUp }.
+	decoration definitionIcon: #flag.
+	self deny: decoration hasDefinitionButtons.
+	self assert: decoration definitionIconName equals: #flag
 ]
 
 { #category : 'tests' }

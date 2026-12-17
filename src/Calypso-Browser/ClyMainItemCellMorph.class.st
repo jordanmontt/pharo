@@ -185,6 +185,43 @@ ClyMainItemCellMorph >> buildWithLabelIndentation [
 ]
 
 { #category : 'decorating' }
+ClyMainItemCellMorph >> buttonMorphOn: aRowButton [
+	"Clicking it runs the activator of the button"
+
+	| icon |
+	icon := self iconNamed: aRowButton iconName.
+	^ IconicButtonMorph new
+		  target: aRowButton activator;
+		  actionSelector: #executeCommand;
+		  color: Color transparent;
+		  helpText: aRowButton help;
+		  borderWidth: 0;
+		  labelGraphic: icon;
+		  extent: icon extent
+]
+
+{ #category : 'decorating' }
+ClyMainItemCellMorph >> buttonsMorphOn: rowButtons [
+	"One button alone, or several one above the other in a morph of the size of an icon"
+
+	| container |
+	rowButtons size = 1 ifTrue: [ ^ self buttonMorphOn: rowButtons first ].
+	container := Morph new
+		             changeTableLayout;
+		             listDirection: #topToBottom;
+		             listCentering: #center;
+		             wrapCentering: #center;
+		             extent: 16 @ 16 * self currentWorld displayScaleFactor;
+		             color: Color transparent.
+	rowButtons do: [ :each |
+		container addMorphBack: ((self buttonMorphOn: each)
+				 hResizing: #spaceFill;
+				 vResizing: #spaceFill;
+				 yourself) ].
+	^ container
+]
+
+{ #category : 'decorating' }
 ClyMainItemCellMorph >> checkboxMorphOn: aCheckbox [
 	"A checkbox without a label, in a transparent morph"
 
@@ -329,6 +366,7 @@ ClyMainItemCellMorph >> showDecoration: aRowDecoration [
 
 	self showDefinitionOf: aRowDecoration.
 	aRowDecoration extraIconNames do: [ :each | self addExtraIcon: each ].
+	aRowDecoration extraButtons do: [ :each | self addExtraTool: (self buttonMorphOn: each) ].
 	aRowDecoration extraCheckboxes do: [ :each | self addExtraTool: (self checkboxMorphOn: each) ].
 	self showStyleOf: aRowDecoration.
 	aRowDecoration usesFullIndentation ifTrue: [ self useFullIndentation ]
@@ -336,10 +374,12 @@ ClyMainItemCellMorph >> showDecoration: aRowDecoration [
 
 { #category : 'decorating' }
 ClyMainItemCellMorph >> showDefinitionOf: aRowDecoration [
-	"A checkbox wins over an icon"
+	"A checkbox wins over buttons and an icon"
 
 	aRowDecoration hasDefinitionCheckbox ifTrue: [
 		^ self definitionMorph: (self checkboxMorphOn: aRowDecoration definitionCheckbox) ].
+	aRowDecoration hasDefinitionButtons ifTrue: [
+		^ self definitionMorph: (self buttonsMorphOn: aRowDecoration definitionButtons) ].
 	aRowDecoration hasDefinitionIcon ifTrue: [ self definitionIcon: aRowDecoration definitionIconName ]
 ]
 

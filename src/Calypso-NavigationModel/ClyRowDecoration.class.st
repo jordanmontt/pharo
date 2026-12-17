@@ -1,7 +1,7 @@
 "
-I describe how a row of a browser looks, without drawing it: what is in front of its name (an icon or a checkbox), the icons and checkboxes after it, the style and colour of the name, and the indentation of the row. Decorators fill me, and each UI (the Morphic table, a Spec pane) draws me.
+I describe how a row of a browser looks, without drawing it: what is in front of its name (an icon, buttons or a checkbox), the icons, buttons and checkboxes after it, the style and colour of the name, and the indentation of the row. Decorators fill me, and each UI (the Morphic table, a Spec pane) draws me.
 
-In front of the name there is room for one thing: a new icon replaces the old one, and a checkbox wins over an icon. The icons and checkboxes after the name and the styles add up. A checkbox is any object that answers `isChecked` and `checked:`. The colour is a meaning, such as `#problem`, because each UI and theme picks its own colour for it: see `colorMeanings`.
+In front of the name there is room for one thing: a new icon replaces the old one or the buttons, new buttons replace the icon, and a checkbox wins over both. Several buttons in front are shown one above the other, the first on top. After the name, the icons, then the buttons, then the checkboxes are shown, each in the order they were added; the styles add up. A button is a `ClyRowButton`. A checkbox is any object that answers `isChecked` and `checked:`. The colour is a meaning, such as `#problem`, because each UI and theme picks its own colour for it: see `colorMeanings`.
 "
 Class {
 	#name : 'ClyRowDecoration',
@@ -17,7 +17,9 @@ Class {
 		'extraCheckboxes',
 		'isItalic',
 		'usesFullIndentation',
-		'isFaded'
+		'isFaded',
+		'definitionButtons',
+		'extraButtons'
 	],
 	#category : 'Calypso-NavigationModel-Model',
 	#package : 'Calypso-NavigationModel',
@@ -29,6 +31,12 @@ ClyRowDecoration class >> colorMeanings [
 	"Each UI picks the colour of these meanings"
 
 	^ #( #normal #computed #extension #problem #secondary )
+]
+
+{ #category : 'decorating' }
+ClyRowDecoration >> addExtraButton: aRowButton [
+
+	extraButtons add: aRowButton
 ]
 
 { #category : 'decorating' }
@@ -88,6 +96,20 @@ ClyRowDecoration >> colorMeaning: aMeaning [
 ]
 
 { #category : 'accessing' }
+ClyRowDecoration >> definitionButtons [
+
+	^ definitionButtons
+]
+
+{ #category : 'decorating' }
+ClyRowDecoration >> definitionButtons: rowButtons [
+	"They replace the icon. They are shown one above the other, the first on top"
+
+	definitionButtons := rowButtons asArray.
+	definitionIconName := self noIconName
+]
+
+{ #category : 'accessing' }
 ClyRowDecoration >> definitionCheckbox [
 
 	^ definitionCheckbox
@@ -102,15 +124,22 @@ ClyRowDecoration >> definitionCheckbox: aCheckbox [
 
 { #category : 'decorating' }
 ClyRowDecoration >> definitionIcon: iconName [
-	"A new icon replaces the old one"
+	"A new icon replaces the old one, and the buttons"
 
-	definitionIconName := iconName
+	definitionIconName := iconName.
+	definitionButtons := #()
 ]
 
 { #category : 'accessing' }
 ClyRowDecoration >> definitionIconName [
 
 	^ definitionIconName
+]
+
+{ #category : 'accessing' }
+ClyRowDecoration >> extraButtons [
+
+	^ extraButtons
 ]
 
 { #category : 'accessing' }
@@ -123,6 +152,12 @@ ClyRowDecoration >> extraCheckboxes [
 ClyRowDecoration >> extraIconNames [
 
 	^ extraIconNames
+]
+
+{ #category : 'accessing' }
+ClyRowDecoration >> hasDefinitionButtons [
+
+	^ definitionButtons isNotEmpty
 ]
 
 { #category : 'accessing' }
@@ -143,7 +178,9 @@ ClyRowDecoration >> initialize [
 	super initialize.
 	definitionIconName := self noIconName.
 	extraIconNames := OrderedCollection new.
+	definitionButtons := #().
 	extraCheckboxes := OrderedCollection new.
+	extraButtons := OrderedCollection new.
 	isBold := false.
 	isItalic := false.
 	isStruckOut := false.

@@ -10,6 +10,12 @@ Class {
 }
 
 { #category : 'helpers' }
+ClyMainItemCellDecorationTest >> buttonRunning: anActivator [
+
+	^ ClyRowButton iconName: #testGreen help: 'Run the tests' activator: anActivator
+]
+
+{ #category : 'helpers' }
 ClyMainItemCellDecorationTest >> checkboxIn: aMorph [
 	| checkboxes |
 	checkboxes := aMorph allMorphs select: [ :each | each class = CheckboxMorph ].
@@ -98,6 +104,18 @@ ClyMainItemCellDecorationTest >> testShowsItalic [
 ]
 
 { #category : 'tests' }
+ClyMainItemCellDecorationTest >> testShowsSeveralDefinitionButtonsFirstOnTop [
+	| first second buttons |
+	first := Object new.
+	second := Object new.
+	decoration definitionButtons: { self buttonRunning: first. self buttonRunning: second }.
+	cell showDecoration: decoration.
+	buttons := cell definitionMorph.
+	self assert: buttons listDirection equals: #topToBottom.
+	self assert: (buttons submorphs collect: [ :each | each target ]) asArray equals: { first. second }
+]
+
+{ #category : 'tests' }
 ClyMainItemCellDecorationTest >> testShowsSmaller [
 	| pointSize |
 	pointSize := cell label font pointSize.
@@ -116,6 +134,18 @@ ClyMainItemCellDecorationTest >> testShowsTheColorOfEachMeaning [
 ]
 
 { #category : 'tests' }
+ClyMainItemCellDecorationTest >> testShowsTheDefinitionButton [
+	| activator button |
+	activator := Object new.
+	decoration definitionButtons: { self buttonRunning: activator }.
+	cell showDecoration: decoration.
+	button := cell definitionMorph.
+	self assert: button target identicalTo: activator.
+	self assert: button actionSelector equals: #executeCommand.
+	self assert: button balloonText equals: 'Run the tests'
+]
+
+{ #category : 'tests' }
 ClyMainItemCellDecorationTest >> testShowsTheDefinitionCheckbox [
 
 	decoration definitionCheckbox: self.
@@ -129,6 +159,20 @@ ClyMainItemCellDecorationTest >> testShowsTheDefinitionIcon [
 	decoration definitionIcon: #flag.
 	cell showDecoration: decoration.
 	self assert: cell allIconNames asArray equals: #( #flag )
+]
+
+{ #category : 'tests' }
+ClyMainItemCellDecorationTest >> testShowsTheExtraButtonsBetweenTheExtraIconsAndTheCheckboxes [
+	| activator |
+	activator := Object new.
+	decoration addExtraCheckbox: self.
+	decoration addExtraButton: (self buttonRunning: activator).
+	decoration addExtraIcon: #hierarchy.
+	cell showDecoration: decoration.
+	self assert: cell allIconNames asArray equals: #( #hierarchy ).
+	self assert: cell extraToolMorphs size equals: 3.
+	self assert: cell extraToolMorphs second target identicalTo: activator.
+	self assert: (self checkboxIn: cell extraToolMorphs last) model identicalTo: self
 ]
 
 { #category : 'tests' }
