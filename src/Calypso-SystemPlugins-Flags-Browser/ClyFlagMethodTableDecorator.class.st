@@ -11,11 +11,9 @@ Class {
 { #category : 'decoration' }
 ClyFlagMethodTableDecorator class >> decorateMainTableCell: anItemCellMorph of: aDataSourceItem [
 
-	| icon |
 	super decorateMainTableCell: anItemCellMorph of: aDataSourceItem.
 
-	icon := anItemCellMorph definitionIcon: #flag.
-	icon setBalloonText: 'Method has a flag'
+	anItemCellMorph definitionIcon: #flag
 ]
 
 { #category : 'decoration' }
