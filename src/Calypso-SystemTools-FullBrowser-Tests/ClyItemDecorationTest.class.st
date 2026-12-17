@@ -23,15 +23,36 @@ ClyItemDecorationTest >> cellOf: anObject decoratedByAll: decorators [
 ]
 
 { #category : 'helpers' }
+ClyItemDecorationTest >> cellOfItem: aDataSourceItem decoratedBy: aDecorator [
+
+	| cell |
+	cell := ClyRecordingItemCellMorph new.
+	aDecorator decorateMainTableCell: cell of: aDataSourceItem.
+	^ cell
+]
+
+{ #category : 'helpers' }
 ClyItemDecorationTest >> iconNamesOf: anObject decoratedBy: aDecorator [
 
 	^ (self cellOf: anObject decoratedBy: aDecorator) allIconNames asArray
 ]
 
 { #category : 'helpers' }
+ClyItemDecorationTest >> iconNamesOfMethodDecoratedBy: aDecorator [
+
+	^ (self cellOfItem: self methodItem decoratedBy: aDecorator) allIconNames asArray
+]
+
+{ #category : 'helpers' }
 ClyItemDecorationTest >> labelOf: anObject decoratedBy: aDecorator [
 
 	^ (self cellOf: anObject decoratedBy: aDecorator) label
+]
+
+{ #category : 'helpers' }
+ClyItemDecorationTest >> methodItem [
+
+	^ ClyDataSourceItem new browserItem: (ClyBrowserItem named: #tag1Method1 with: ClyClass1FromP1Mock >> #tag1Method1)
 ]
 
 { #category : 'helpers' }
@@ -59,6 +80,16 @@ ClyItemDecorationTest >> testAbstractClassKeepsTheStrikeOutOfDeprecation [
 ]
 
 { #category : 'tests' }
+ClyItemDecorationTest >> testAbstractMethodIsItalicAndFadedWithItsIcon [
+	| plainColor cell |
+	plainColor := ClyRecordingItemCellMorph new label color.
+	cell := self cellOfItem: self methodItem decoratedBy: ClyAbstractMethodTableDecorator.
+	self assert: cell allIconNames asArray equals: #( #abstract ).
+	self assert: (cell label emphasis anyMask: TextEmphasis italic emphasisCode).
+	self assert: cell label color equals: (cell fadedColorOf: plainColor)
+]
+
+{ #category : 'tests' }
 ClyItemDecorationTest >> testClassCommentHasTheCommentsIcon [
 
 	self assert: (self iconNamesOf: ClyClass1FromP1Mock decoratedBy: ClyClassCommentTableDecorator) equals: #( #comments )
@@ -78,6 +109,18 @@ ClyItemDecorationTest >> testClassSideIsBold [
 ]
 
 { #category : 'tests' }
+ClyItemDecorationTest >> testCritiqueRowHasTheIconOfItsSeverity [
+	| critique browserItem item cell |
+	critique := ReTrivialCritique for: ClyClass1FromP1Mock >> #tag1Method1 by: ReCodeCruftLeftInMethodsRule new.
+	browserItem := ClyBrowserItem named: #critique with: critique.
+	browserItem position: 1.
+	critique class decorateBrowserItem: browserItem by: ClyCriticBrowserPlugin new.
+	item := ClyDataSourceItem new browserItem: browserItem.
+	cell := self cellOfItem: item decoratedBy: ClyCritiquesTableDecorator.
+	self assert: cell allIconNames asArray equals: #( 'smallError' )
+]
+
+{ #category : 'tests' }
 ClyItemDecorationTest >> testDeprecatedIsStruckOut [
 	| label |
 	label := self labelOf: ClyClass1FromP1Mock decoratedBy: ClyDeprecatedItemTableDecorator.
@@ -88,6 +131,31 @@ ClyItemDecorationTest >> testDeprecatedIsStruckOut [
 ClyItemDecorationTest >> testEmptyPackageHasTheEmptyPackageIcon [
 
 	self assert: (self iconNamesOf: self package decoratedBy: ClyEmptyPackageTableDecorator) equals: #( #emptyPackage )
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testFFIMethodHasItsIcon [
+
+	self assert: (self iconNamesOfMethodDecoratedBy: ClyFFIMethodTableDecorator) equals: #( #recoverLostChanges )
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testFlaggedMethodHasTheFlagIcon [
+
+	self assert: (self iconNamesOfMethodDecoratedBy: ClyFlagMethodTableDecorator) equals: #( #flag )
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testMethodUsingUndeclaredHasTheProblemColor [
+	| cell |
+	cell := self cellOfItem: self methodItem decoratedBy: ClyUndeclaredMethodTableDecorator.
+	self assert: cell label color equals: (cell colorOfMeaning: #problem)
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testMethodWithHaltHasTheHaltIcon [
+
+	self assert: (self iconNamesOfMethodDecoratedBy: ClyHaltMethodTableDecorator) equals: #( #halt )
 ]
 
 { #category : 'tests' }
@@ -107,6 +175,12 @@ ClyItemDecorationTest >> testPackageOfAProjectUsesFullIndentation [
 ClyItemDecorationTest >> testProjectHasTheColoredPackageIcon [
 
 	self assert: (self iconNamesOf: self package decoratedBy: ClyProjectIconTableDecorator) equals: #( #packageColored )
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testTraitMethodHasTheTraitIcon [
+
+	self assert: (self iconNamesOfMethodDecoratedBy: ClyTraitMethodDecorator) equals: #( #trait )
 ]
 
 { #category : 'tests' }
