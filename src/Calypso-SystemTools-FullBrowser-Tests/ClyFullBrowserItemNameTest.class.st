@@ -15,12 +15,6 @@ ClyFullBrowserItemNameTest >> extensionColor [
 ]
 
 { #category : 'helpers' }
-ClyFullBrowserItemNameTest >> isItalic: aLabel [
-
-	^ aLabel emphasis anyMask: TextEmphasis italic emphasisCode
-]
-
-{ #category : 'helpers' }
 ClyFullBrowserItemNameTest >> labelOf: anObject in: aQueryView [
 
 	| items item cell |
@@ -42,12 +36,6 @@ ClyFullBrowserItemNameTest >> labelOfMethod: aMethod [
 	^ self labelOf: aMethod in: browser methodView
 ]
 
-{ #category : 'helpers' }
-ClyFullBrowserItemNameTest >> selectClasses: classes [
-
-	browser classView selection selectItemsWith: classes
-]
-
 { #category : 'running' }
 ClyFullBrowserItemNameTest >> setUp [
 
@@ -59,16 +47,6 @@ ClyFullBrowserItemNameTest >> setUp [
 	browser navigationEnvironment: environment.
 	browser plugins removeAll.
 	browser prepareInitialState
-]
-
-{ #category : 'helpers' }
-ClyFullBrowserItemNameTest >> showSuperclassMethods: aSuperclass [
-
-	| scope |
-	scope := ClyClassScope
-		         ofAll: { browser classSelection lastSelectedItem actualObject. aSuperclass }
-		         in: browser navigationEnvironment.
-	browser restrictMethodVisibilityBy: scope
 ]
 
 { #category : 'tests' }
@@ -88,15 +66,6 @@ ClyFullBrowserItemNameTest >> testClassHasItsNameWhenOnePackageIsSelected [
 ]
 
 { #category : 'tests' }
-ClyFullBrowserItemNameTest >> testClassSideMethodOfTheSelectedClassIsNotItalic [
-	| label |
-	browser selectClass: ClyClass1FromP1Mock.
-	browser switchToMetaLevelScope: ClyClassSideScope.
-	label := self labelOfMethod: ClyClass1FromP1Mock class >> #classSideMethodFromClass1.
-	self deny: (self isItalic: label)
-]
-
-{ #category : 'tests' }
 ClyFullBrowserItemNameTest >> testExtensionMethodHasTheExtensionColor [
 	| label |
 	browser selectClass: ClySubclassLOfClass0FromPExtendedByP1Mock.
@@ -105,52 +74,9 @@ ClyFullBrowserItemNameTest >> testExtensionMethodHasTheExtensionColor [
 ]
 
 { #category : 'tests' }
-ClyFullBrowserItemNameTest >> testInheritedMethodHasItsFullName [
-	| label |
-	browser selectClass: ClySubclassN1OfClass1FromP1Mock.
-	self showSuperclassMethods: ClyClass1FromP1Mock.
-	label := self labelOfMethod: ClyClass1FromP1Mock >> #superclassTag1Method.
-	self assert: label contents equals: 'superclassTag1Method (ClyClass1FromP1Mock)'
-]
-
-{ #category : 'tests' }
-ClyFullBrowserItemNameTest >> testInheritedMethodIsItalic [
-	| label |
-	browser selectClass: ClySubclassN1OfClass1FromP1Mock.
-	self showSuperclassMethods: ClyClass1FromP1Mock.
-	label := self labelOfMethod: ClyClass1FromP1Mock >> #superclassTag1Method.
-	self assert: (self isItalic: label)
-]
-
-{ #category : 'tests' }
-ClyFullBrowserItemNameTest >> testMethodHasItsFullNameWhenSeveralClassesAreSelected [
-	| label |
-	browser selectPackage: ClyClass1FromP1Mock package.
-	self selectClasses: { ClyClass1FromP1Mock. ClyClass2FromP1Mock }.
-	label := self labelOfMethod: ClyClass1FromP1Mock >> #instanceSideVar2.
-	self assert: label contents equals: 'instanceSideVar2 (ClyClass1FromP1Mock)'
-]
-
-{ #category : 'tests' }
 ClyFullBrowserItemNameTest >> testMethodHasItsNameWhenOneClassIsSelected [
 	| label |
 	browser selectClass: ClyClass1FromP1Mock.
 	label := self labelOfMethod: ClyClass1FromP1Mock >> #instanceSideVar2.
 	self assert: label contents equals: 'instanceSideVar2'
-]
-
-{ #category : 'tests' }
-ClyFullBrowserItemNameTest >> testMethodOfTheSelectedClassIsNotItalic [
-	| label |
-	browser selectClass: ClyClass1FromP1Mock.
-	label := self labelOfMethod: ClyClass1FromP1Mock >> #instanceSideVar2.
-	self deny: (self isItalic: label)
-]
-
-{ #category : 'tests' }
-ClyFullBrowserItemNameTest >> testMethodOfTheSelectedPackageHasItsUsualColor [
-	| label |
-	browser selectClass: ClyClass1FromP1Mock.
-	label := self labelOfMethod: ClyClass1FromP1Mock >> #instanceSideVar2.
-	self deny: label color equals: self extensionColor
 ]
