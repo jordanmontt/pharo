@@ -157,7 +157,8 @@ ClyItemDecorationTest >> testClassHasItsSystemIcon [
 ClyItemDecorationTest >> testClassHasTheClassSideLinkInFront [
 	| cell |
 	cell := self cellOfRow: (self browserItemOf: ClyClass1FromP1Mock) inContextDecoratedBy: ClyClassSideLinkTableDecorator.
-	self assert: (self commandClassOf: cell definitionMorph) equals: ClySwitchToClassSideCommand
+	self assert: (self commandClassOf: cell definitionMorph) equals: ClySwitchToClassSideCommand.
+	self assert: cell definitionMorph balloonText equals: 'Switch to the class side'
 ]
 
 { #category : 'tests' }

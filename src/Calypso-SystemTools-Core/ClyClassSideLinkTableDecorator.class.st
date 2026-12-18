@@ -12,7 +12,7 @@ Class {
 
 { #category : 'decoration' }
 ClyClassSideLinkTableDecorator class >> decorateMainTableCell: anItemCellMorph inContext: itemContext [
-	| command activator icon button |
+	| command activator button |
 	super decorateMainTableCell: anItemCellMorph inContext: itemContext.
 
 	command := ClySwitchToClassSideCommand new.
@@ -20,10 +20,8 @@ ClyClassSideLinkTableDecorator class >> decorateMainTableCell: anItemCellMorph i
 	activator := ClyCommandActivator new
 			command: command;
 			context: itemContext.
-	icon := anItemCellMorph iconNamed: #forward.
-	button := command createTableCellButtonWith: icon using: activator.
-	button setBalloonText: 'Switch to the class side'.
-	anItemCellMorph definitionMorph: button
+	button := ClyRowButton iconName: #forward help: 'Switch to the class side' activator: activator.
+	anItemCellMorph definitionButtons: { button }
 ]
 
 { #category : 'decoration' }
