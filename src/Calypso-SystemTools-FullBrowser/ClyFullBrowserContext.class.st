@@ -2,18 +2,20 @@
 I represent a context of the full browser, i.e., a selected class, package, method, group of methods,...
 
 I extend superclass interface with class and method groups information. 
-And I keep meta level scope of the browser.
+And I keep meta level scope of the browser, and what is selected in its package and class panes (a `ClyFullBrowserSelection`), so that decorators of a row can ask about the selection without asking the browser.
  
 Internal Representation and Key Implementation Points.
 
 Instance Variables
 	metaLevelScope:		<ClyMetaLevelClassScope>
+	browserSelection:		<ClyFullBrowserSelection>
 "
 Class {
 	#name : 'ClyFullBrowserContext',
 	#superclass : 'ClySystemBrowserContext',
 	#instVars : [
-		'metaLevelScope'
+		'metaLevelScope',
+		'browserSelection'
 	],
 	#category : 'Calypso-SystemTools-FullBrowser-Contexts',
 	#package : 'Calypso-SystemTools-FullBrowser',
@@ -29,6 +31,18 @@ ClyFullBrowserContext class >> calypsoSystemToolsFullBrowserCommandsIn: aCommand
 		add: ClySwitchFocusToPreviousBrowserPaneCommand key: Character arrowLeft asShortcut.
 	aCommandMap doubleClick add: ClySpawnFullBrowserCommand.
 	aCommandMap tableDecorators add: ClyProjectTableIndentationDecorator
+]
+
+{ #category : 'accessing' }
+ClyFullBrowserContext >> browserSelection [
+
+	^ browserSelection ifNil: [ browserSelection := tool newBrowserSelection ]
+]
+
+{ #category : 'accessing' }
+ClyFullBrowserContext >> browserSelection: aBrowserSelection [
+
+	browserSelection := aBrowserSelection
 ]
 
 { #category : 'accessing' }

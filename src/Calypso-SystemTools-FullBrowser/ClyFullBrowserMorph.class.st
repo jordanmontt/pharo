@@ -472,6 +472,19 @@ ClyFullBrowserMorph >> navigateSpawnedFullBrowser: aFullBrowser [
 		^aFullBrowser selectPackage: self packageSelection lastSelectedItem actualObject]
 ]
 
+{ #category : 'accessing - context' }
+ClyFullBrowserMorph >> newBrowserSelection [
+
+	| projects |
+	projects := (packageView selection isBasedOnItemType: Project)
+		            ifTrue: [ self projectSelection actualObjects ]
+		            ifFalse: [ #() ].
+	^ ClyFullBrowserSelection
+		  packages: self packageSelection actualObjects
+		  projects: projects
+		  classItems: self classSelection items
+]
+
 { #category : 'initialization' }
 ClyFullBrowserMorph >> newClassView [
 	"Creates the class pane"
