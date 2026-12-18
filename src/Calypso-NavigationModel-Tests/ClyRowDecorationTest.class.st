@@ -62,6 +62,14 @@ ClyRowDecorationTest >> testExtraIconsAreAllKeptInOrder [
 ]
 
 { #category : 'tests' }
+ClyRowDecorationTest >> testKeepsItsText [
+
+	decoration text: 'printOn: (Object)'.
+	self assert: decoration hasText.
+	self assert: decoration text equals: 'printOn: (Object)'
+]
+
+{ #category : 'tests' }
 ClyRowDecorationTest >> testKeepsTheDefinitionCheckbox [
 
 	decoration definitionCheckbox: self.
@@ -103,6 +111,7 @@ ClyRowDecorationTest >> testLastDefinitionIconWins [
 { #category : 'tests' }
 ClyRowDecorationTest >> testNewDecorationIsPlain [
 
+	self deny: decoration hasText.
 	self deny: decoration hasDefinitionIcon.
 	self deny: decoration hasDefinitionCheckbox.
 	self deny: decoration hasDefinitionButtons.
@@ -125,6 +134,14 @@ ClyRowDecorationTest >> testNewIconReplacesTheDefinitionButtons [
 	decoration definitionIcon: #flag.
 	self deny: decoration hasDefinitionButtons.
 	self assert: decoration definitionIconName equals: #flag
+]
+
+{ #category : 'tests' }
+ClyRowDecorationTest >> testNewTextReplacesTheOldOne [
+
+	decoration text: 'printOn: (Object)'.
+	decoration text: 'printOn: (Morph)'.
+	self assert: decoration text equals: 'printOn: (Morph)'
 ]
 
 { #category : 'tests' }

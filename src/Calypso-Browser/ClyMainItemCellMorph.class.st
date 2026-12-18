@@ -376,6 +376,7 @@ ClyMainItemCellMorph >> overrideItemDepthByDelta: delta [
 { #category : 'decorating' }
 ClyMainItemCellMorph >> showDecoration: aRowDecoration [
 
+	aRowDecoration hasText ifTrue: [ self text: aRowDecoration text ].
 	self showDefinitionOf: aRowDecoration.
 	aRowDecoration extraIconNames do: [ :each | self addExtraIcon: each ].
 	aRowDecoration extraButtons do: [ :each | self addExtraButton: each ].
@@ -405,6 +406,12 @@ ClyMainItemCellMorph >> showStyleOf: aRowDecoration [
 	self colorMeaning: aRowDecoration colorMeaning.
 	"Fading changes the colour of the meaning, so it comes after it"
 	aRowDecoration isFaded ifTrue: [ self beFaded ]
+]
+
+{ #category : 'decorating' }
+ClyMainItemCellMorph >> text: aString [
+
+	label contents: aString
 ]
 
 { #category : 'accessing' }

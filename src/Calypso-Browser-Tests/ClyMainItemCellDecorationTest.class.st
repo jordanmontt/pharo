@@ -68,12 +68,14 @@ ClyMainItemCellDecorationTest >> testKnowsTheColorOfEveryMeaning [
 
 { #category : 'tests' }
 ClyMainItemCellDecorationTest >> testPlainDecorationChangesNothing [
-	| labelColor |
+	| labelColor labelText |
 	labelColor := cell label color.
+	labelText := cell label contents.
 	cell showDecoration: decoration.
 	self assertEmpty: cell allIconNames.
 	self assert: cell label emphasis equals: 0.
-	self assert: cell label color equals: labelColor
+	self assert: cell label color equals: labelColor.
+	self assert: cell label contents equals: labelText
 ]
 
 { #category : 'tests' }
@@ -208,4 +210,12 @@ ClyMainItemCellDecorationTest >> testShowsTheFullIndentation [
 	decoration useFullIndentation.
 	cell showDecoration: decoration.
 	self assert: cell usesFullIndentation
+]
+
+{ #category : 'tests' }
+ClyMainItemCellDecorationTest >> testShowsTheText [
+
+	decoration text: 'printOn: (Object)'.
+	cell showDecoration: decoration.
+	self assert: cell label contents equals: 'printOn: (Object)'
 ]
