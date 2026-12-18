@@ -60,6 +60,14 @@ ClyMainItemCellDecorationTest >> testDefinitionCheckboxReplacesTheIcon [
 ]
 
 { #category : 'tests' }
+ClyMainItemCellDecorationTest >> testKeepsTheNameWithoutText [
+
+	cell label contents: 'printOn:'.
+	cell showDecoration: decoration.
+	self assert: cell label contents equals: 'printOn:'
+]
+
+{ #category : 'tests' }
 ClyMainItemCellDecorationTest >> testKnowsTheColorOfEveryMeaning [
 
 	ClyRowDecoration colorMeanings do: [ :each |
@@ -68,14 +76,12 @@ ClyMainItemCellDecorationTest >> testKnowsTheColorOfEveryMeaning [
 
 { #category : 'tests' }
 ClyMainItemCellDecorationTest >> testPlainDecorationChangesNothing [
-	| labelColor labelText |
+	| labelColor |
 	labelColor := cell label color.
-	labelText := cell label contents.
 	cell showDecoration: decoration.
 	self assertEmpty: cell allIconNames.
 	self assert: cell label emphasis equals: 0.
-	self assert: cell label color equals: labelColor.
-	self assert: cell label contents equals: labelText
+	self assert: cell label color equals: labelColor
 ]
 
 { #category : 'tests' }
