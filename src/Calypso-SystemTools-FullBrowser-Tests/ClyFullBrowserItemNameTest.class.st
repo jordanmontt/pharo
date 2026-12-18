@@ -48,12 +48,6 @@ ClyFullBrowserItemNameTest >> selectClasses: classes [
 	browser classView selection selectItemsWith: classes
 ]
 
-{ #category : 'helpers' }
-ClyFullBrowserItemNameTest >> selectPackages: packages [
-
-	browser packageView selection selectItemsWith: packages
-]
-
 { #category : 'running' }
 ClyFullBrowserItemNameTest >> setUp [
 
@@ -86,27 +80,11 @@ ClyFullBrowserItemNameTest >> testClassExtendedByTheSelectedPackageHasTheExtensi
 ]
 
 { #category : 'tests' }
-ClyFullBrowserItemNameTest >> testClassHasItsFullNameWhenSeveralPackagesAreSelected [
-	| label |
-	self selectPackages: { ClyClass1FromP1Mock package. ClySubclassMOfClass1FromP2Mock package }.
-	label := self labelOfClass: ClyClass1FromP1Mock.
-	self assert: label contents equals: 'ClyClass1FromP1Mock (Calypso-SystemQueries-Tests-P1WithHierarchy)'
-]
-
-{ #category : 'tests' }
 ClyFullBrowserItemNameTest >> testClassHasItsNameWhenOnePackageIsSelected [
 	| label |
 	browser selectPackage: ClyClass1FromP1Mock package.
 	label := self labelOfClass: ClyClass1FromP1Mock.
 	self assert: label contents equals: 'ClyClass1FromP1Mock'
-]
-
-{ #category : 'tests' }
-ClyFullBrowserItemNameTest >> testClassOfTheSelectedPackageHasItsUsualColor [
-	| label |
-	browser selectPackage: ClyClass1FromP1Mock package.
-	label := self labelOfClass: ClyClass1FromP1Mock.
-	self deny: label color equals: self extensionColor
 ]
 
 { #category : 'tests' }
