@@ -176,7 +176,7 @@ ClyRowDecoration >> hasDefinitionIcon [
 { #category : 'accessing' }
 ClyRowDecoration >> hasText [
 
-	^ text notEmpty
+	^ text isNotEmpty
 ]
 
 { #category : 'initialization' }
