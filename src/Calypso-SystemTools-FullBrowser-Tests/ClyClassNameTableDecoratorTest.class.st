@@ -57,6 +57,6 @@ ClyClassNameTableDecoratorTest >> testDecoratesEvenWithoutPlugins [
 { #category : 'tests' }
 ClyClassNameTableDecoratorTest >> testRunsBeforeEveryOtherDecorator [
 	| others |
-	others := ClyTableDecorator allSubclasses copyWithout: ClyClassNameTableDecorator.
+	others := ClyTableDecorator allSubclasses copyWithoutAll: { ClyClassNameTableDecorator. ClyMethodNameTableDecorator }.
 	self assert: (others allSatisfy: [ :each | ClyClassNameTableDecorator priority < each priority ])
 ]

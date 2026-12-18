@@ -515,7 +515,7 @@ ClyFullBrowserMorph >> newMethodView [
 
 	^ self newNavigationView
 		displayMainColumnBy: [ :cell :item |
-			self specifyMethodItemNameOn: cell label for: item browserItem];
+			cell label contents: item name ];
 		requestNavigationBy: #methodSelectionChanged
 ]
 
@@ -764,24 +764,6 @@ ClyFullBrowserMorph >> silentlySelectPackageOfSelectedClass [
 ClyFullBrowserMorph >> snapshotState [
 
 	^ClyFullBrowserState of: self
-]
-
-{ #category : 'private' }
-ClyFullBrowserMorph >> specifyMethodItemNameOn: nameMorph for: methodItem [
-	| definition |
-	nameMorph contents: methodItem name.
-
-	definition := methodItem	systemDefinition.
-	(self isPackagePartOfSelection: definition definingPackage) ifFalse: [
-		nameMorph color: self theme classExtensionColor].
-
-	self classSelection isMultipleSelected ifTrue: [
-		^nameMorph contents: (definition printFullNameOf: methodItem)].
-
-	(self isClassSelected: definition definingClass) ifTrue: [ ^self].
-
-	nameMorph emphasis: TextEmphasis italic emphasisCode.
-	nameMorph contents: (definition printFullNameOf: methodItem)
 ]
 
 { #category : 'navigation' }
