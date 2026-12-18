@@ -157,8 +157,7 @@ ClyItemDecorationTest >> testClassHasItsSystemIcon [
 ClyItemDecorationTest >> testClassHasTheClassSideLinkInFront [
 	| cell |
 	cell := self cellOfRow: (self browserItemOf: ClyClass1FromP1Mock) inContextDecoratedBy: ClyClassSideLinkTableDecorator.
-	self assert: (self commandClassOf: cell definitionMorph) equals: ClySwitchToClassSideCommand.
-	self assert: cell definitionMorph balloonText equals: 'Switch to the class side'
+	self assert: (self commandClassOf: cell definitionMorph) equals: ClySwitchToClassSideCommand
 ]
 
 { #category : 'tests' }
@@ -169,15 +168,29 @@ ClyItemDecorationTest >> testClassSideIsBold [
 ]
 
 { #category : 'tests' }
+ClyItemDecorationTest >> testClassSideLinkHasItsHelp [
+	| cell |
+	cell := self cellOfRow: (self browserItemOf: ClyClass1FromP1Mock) inContextDecoratedBy: ClyClassSideLinkTableDecorator.
+	self assert: cell definitionMorph balloonText equals: 'Switch to the class side'
+]
+
+{ #category : 'tests' }
+ClyItemDecorationTest >> testCritiqueButtonHelpIsTheDescriptionOfItsCommand [
+	| critique cell helps |
+	critique := ReTrivialCritique for: ClyClass1FromP1Mock >> #tag1Method1 by: ReCodeCruftLeftInMethodsRule new.
+	cell := self cellOfCritiqueRow: critique.
+	helps := cell extraToolMorphs collect: [ :each | each balloonText ].
+	self assert: helps asArray equals: { ClyBanCritiqueRuleCommand new description. ClyShowCritiqueDetailsCommand new description }
+]
+
+{ #category : 'tests' }
 ClyItemDecorationTest >> testCritiqueRowHasItsButtonsAfterTheName [
-	| critique cell buttons helps |
+	| critique cell buttons |
 	critique := ReTrivialCritique for: ClyClass1FromP1Mock >> #tag1Method1 by: ReCodeCruftLeftInMethodsRule new.
 	cell := self cellOfCritiqueRow: critique.
 	buttons := cell extraToolMorphs collect: [ :each | self commandClassOf: each ].
-	helps := cell extraToolMorphs collect: [ :each | each balloonText ].
 	self assert: cell definitionMorph isNil.
-	self assert: buttons asArray equals: { ClyBanCritiqueRuleCommand. ClyShowCritiqueDetailsCommand }.
-	self assert: helps asArray equals: { ClyBanCritiqueRuleCommand new description. ClyShowCritiqueDetailsCommand new description }
+	self assert: buttons asArray equals: { ClyBanCritiqueRuleCommand. ClyShowCritiqueDetailsCommand }
 ]
 
 { #category : 'tests' }
@@ -271,6 +284,16 @@ ClyItemDecorationTest >> testProjectHasTheColoredPackageIcon [
 ]
 
 { #category : 'tests' }
+ClyItemDecorationTest >> testRunButtonHelpIsTheNameOfItsCommand [
+	| method browserItem cell |
+	method := ClyTestedClassMockTest >> #testOne.
+	browserItem := self browserItemOf: method.
+	ClySUnitEnvironmentPlugin new decorateBrowserItem: browserItem ofMethod: method.
+	cell := self cellOfRow: browserItem inContextDecoratedBy: ClyCommandBasedTableDecorator.
+	self assert: cell definitionMorph balloonText equals: ClyRunTestsFromMethodsCommand new name
+]
+
+{ #category : 'tests' }
 ClyItemDecorationTest >> testTestCaseHasTheRunButtonInFront [
 	| browserItem cell |
 	browserItem := self browserItemOf: ClyTestedClassMockTest.
@@ -286,8 +309,7 @@ ClyItemDecorationTest >> testTestMethodHasTheRunButtonInFront [
 	browserItem := self browserItemOf: method.
 	ClySUnitEnvironmentPlugin new decorateBrowserItem: browserItem ofMethod: method.
 	cell := self cellOfRow: browserItem inContextDecoratedBy: ClyCommandBasedTableDecorator.
-	self assert: (self commandClassOf: cell definitionMorph) equals: ClyRunTestsFromMethodsCommand.
-	self assert: cell definitionMorph balloonText equals: ClyRunTestsFromMethodsCommand new name
+	self assert: (self commandClassOf: cell definitionMorph) equals: ClyRunTestsFromMethodsCommand
 ]
 
 { #category : 'tests' }
