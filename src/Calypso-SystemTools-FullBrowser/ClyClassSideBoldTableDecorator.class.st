@@ -16,7 +16,8 @@ ClyClassSideBoldTableDecorator class >> decorateTableCell: anItemCellMorph of: a
 ]
 
 { #category : 'testing' }
-ClyClassSideBoldTableDecorator class >> wantsDecorateTableCellOf: aDataSourceItem [
+ClyClassSideBoldTableDecorator class >> wantsDecorateTableCellInContext: itemContext [
 
-	^aDataSourceItem browser metaLevelScope = ClyClassSideScope
+	^ (super wantsDecorateTableCellInContext: itemContext) and: [
+		  itemContext metaLevelScope = ClyClassSideScope ]
 ]
