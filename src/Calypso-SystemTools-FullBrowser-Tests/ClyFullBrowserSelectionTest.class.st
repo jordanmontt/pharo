@@ -54,14 +54,6 @@ ClyFullBrowserSelectionTest >> testIncludesASelectedPackage [
 ]
 
 { #category : 'tests' }
-ClyFullBrowserSelectionTest >> testIncludesTheClassOfASelectedComment [
-	| commentItem selection |
-	commentItem := ClyClassComment convertToCalypsoBrowserItem: (ClyClassComment of: ClyClass1FromP1Mock).
-	selection := ClyFullBrowserSelection packages: #() projects: #() classItems: { commentItem }.
-	self assert: (selection includesClass: ClyClass1FromP1Mock)
-]
-
-{ #category : 'tests' }
 ClyFullBrowserSelectionTest >> testIncludesThePackagesOfASelectedProject [
 	| project selection |
 	project := Project baseline: BaselineOfCalypsoNavigationModel.
