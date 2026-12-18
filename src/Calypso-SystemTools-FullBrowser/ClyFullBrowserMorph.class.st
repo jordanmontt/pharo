@@ -371,17 +371,6 @@ ClyFullBrowserMorph >> isClassSelected: aClass [
 ]
 
 { #category : 'testing' }
-ClyFullBrowserMorph >> isPackagePartOfSelection: aPackage [
-
-	(packageView selection isBasedOnItemType: Project) ifTrue: [
-		self projectSelection actualObjects
-			detect: [ :project | project includesPackage: aPackage ]
-			ifFound: [ ^ true ] ].
-
-	^ self isPackageSelected: aPackage
-]
-
-{ #category : 'testing' }
 ClyFullBrowserMorph >> isPackageSelected: aPackage [
 
 	^self packageSelection includesActualObject: aPackage

@@ -12,25 +12,49 @@ ClyMethodGroupDecorationTest >> colorMeaningOf: aMethodGroup [
 ]
 
 { #category : 'helpers' }
+ClyMethodGroupDecorationTest >> contextOf: aMethodGroup inPackages: packages [
+
+	| context |
+	context := ClyFullBrowserMethodGroupContext new.
+	context selectedItems: { self itemOf: aMethodGroup }.
+	context browserSelection: (ClyFullBrowserSelection packages: packages projects: #() classItems: #()).
+	^ context
+]
+
+{ #category : 'helpers' }
 ClyMethodGroupDecorationTest >> decoratedCellOf: aMethodGroup [
 
 	| cell |
 	cell := ClyRecordingItemCellMorph new.
-	ClyGroupItemTableDecorator decorateMainTableCell: cell of: (self itemOf: aMethodGroup).
+	ClyGroupItemTableDecorator decorateMainTableCell: cell inContext: (self contextOf: aMethodGroup inPackages: #()).
 	^ cell
 ]
 
 { #category : 'helpers' }
 ClyMethodGroupDecorationTest >> decorationOf: aMethodGroup [
+
+	^ self decorationOf: aMethodGroup inPackages: #()
+]
+
+{ #category : 'helpers' }
+ClyMethodGroupDecorationTest >> decorationOf: aMethodGroup inPackages: packages [
 	"The method group pane decorates its rows this way"
 
-	^ ClyGroupItemTableDecorator decorationOf: (self itemOf: aMethodGroup)
+	^ ClyGroupItemTableDecorator decorationInContext: (self contextOf: aMethodGroup inPackages: packages)
 ]
 
 { #category : 'helpers' }
 ClyMethodGroupDecorationTest >> definitionIconNameOf: aMethodGroup [
 
 	^ (self decorationOf: aMethodGroup) definitionIconName
+]
+
+{ #category : 'helpers' }
+ClyMethodGroupDecorationTest >> extensionsOfPackage: aPackage in: aClass [
+
+	| scope |
+	scope := ClyClassScope of: aClass in: ClyNavigationEnvironment currentImage.
+	^ ClyExternalPackageMethodGroup withMethodsFrom: scope packagedIn: aPackage
 ]
 
 { #category : 'helpers' }
@@ -93,6 +117,23 @@ ClyMethodGroupDecorationTest >> testDeprecatedIsStruckOut [
 ClyMethodGroupDecorationTest >> testExtensionsHaveTheExtensionIcon [
 
 	self assert: (self definitionIconNameOf: (self groupNamed: 'extensions' of: ClySubclassLOfClass0FromPExtendedByP1Mock)) equals: #protocolExtension
+]
+
+{ #category : 'tests' }
+ClyMethodGroupDecorationTest >> testExtensionsOfASelectedPackageAreBold [
+	| package extensions decoration |
+	package := ClyClass1FromP1Mock package.
+	extensions := self extensionsOfPackage: package in: ClySubclassLOfClass0FromPExtendedByP1Mock.
+	decoration := self decorationOf: extensions inPackages: { package }.
+	self assert: decoration isBold
+]
+
+{ #category : 'tests' }
+ClyMethodGroupDecorationTest >> testExtensionsOfAnotherPackageHaveTheExtensionColor [
+	| extensions decoration |
+	extensions := self extensionsOfPackage: ClyClass1FromP1Mock package in: ClySubclassLOfClass0FromPExtendedByP1Mock.
+	decoration := self decorationOf: extensions inPackages: { ClySubclassLOfClass0FromPExtendedByP1Mock package }.
+	self assert: decoration colorMeaning equals: #extension
 ]
 
 { #category : 'tests' }

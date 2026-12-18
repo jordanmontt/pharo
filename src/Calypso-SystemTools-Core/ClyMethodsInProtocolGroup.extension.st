@@ -8,9 +8,9 @@ ClyMethodsInProtocolGroup class >> calypsoSystemToolsCoreCommandsIn: aCommandMap
 ]
 
 { #category : '*Calypso-SystemTools-Core' }
-ClyMethodsInProtocolGroup >> decorateTableCell: aRowDecoration of: groupItem [
+ClyMethodsInProtocolGroup >> decorateTableCell: aRowDecoration inContext: itemContext [
 	| myName |
-	super decorateTableCell: aRowDecoration of: groupItem.
+	super decorateTableCell: aRowDecoration inContext: itemContext.
 	myName := name asLowercase.
 	(myName beginsWith: 'private') ifTrue: [
 		^aRowDecoration definitionIcon: #protocolPrivate ].

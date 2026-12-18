@@ -230,6 +230,8 @@ ClyMethod class >> calypsoSystemToolsCoreCommandsIn: aCommandMap
 - A tab is opened when the context of the browser is described by its anchor and its tool answers `true` to the class-side `#shouldBeActivatedInContext:`. The tabs are ordered by the class-side `#tabOrder` of their tools.
 - A decorator decorates the cell of an item when the context of the item is described by its anchor and the decorator answers `true` to the class-side `#wantsDecorateTableCellInContext:`. Decorators are applied by ascending priority, the class-side `#priority` of the decorator unless the declaration gives one, so the decorator of the highest priority changes the cell last.
 
+The groups of a list (subclasses of `ClyItemGroup`, such as the protocols of the method group pane) decorate their own row, through `ClyGroupItemTableDecorator`. They fill a description of the row, a `ClyRowDecoration`, in `#decorateTableCell:inContext:`. A group that depends on what is selected in the browser asks the context, for example `itemContext browserSelection includesPackage: aPackage`. The former `#decorateTableCell:of:`, which knew only the item of the row, is deprecated in Pharo 15: a group of another project that overrides it must override `#decorateTableCell:inContext:` instead, or its decoration is no longer shown.
+
 `remove:` removes a tab or a decorator declared by another package, as it removes a command (see [Changing the commands of another package](#changing-the-commands-of-another-package)).
 
 ## When a command is shown and when it runs

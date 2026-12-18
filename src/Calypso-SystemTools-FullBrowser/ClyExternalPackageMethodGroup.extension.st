@@ -1,12 +1,12 @@
 Extension { #name : 'ClyExternalPackageMethodGroup' }
 
 { #category : '*Calypso-SystemTools-FullBrowser' }
-ClyExternalPackageMethodGroup >> decorateTableCell: aRowDecoration of: groupItem [
-	super decorateTableCell: aRowDecoration of: groupItem.
+ClyExternalPackageMethodGroup >> decorateTableCell: aRowDecoration inContext: itemContext [
+	super decorateTableCell: aRowDecoration inContext: itemContext.
 
 	aRowDecoration definitionIcon: #protocolExtension.
 
-	(groupItem browser isPackagePartOfSelection: self package)
+	(itemContext browserSelection includesPackage: self package)
 		ifTrue: [ aRowDecoration beBold]
 		ifFalse: [ aRowDecoration colorMeaning: #extension]
 ]
