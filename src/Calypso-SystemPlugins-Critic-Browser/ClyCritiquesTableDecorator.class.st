@@ -22,8 +22,5 @@ ClyCritiquesTableDecorator class >> decorateMainTableCell: anItemCellMorph of: a
 
 { #category : 'decoration' }
 ClyCritiquesTableDecorator class >> decorateTableCell: anItemCellMorph of: aDataSourceItem [
-
-	anItemCellMorph color: (aDataSourceItem position odd
-		ifTrue:  [ Smalltalk ui theme backgroundColor ]
-		ifFalse: [ Smalltalk ui theme lightBackgroundColor ])
+	"The critiques table stripes its rows itself"
 ]

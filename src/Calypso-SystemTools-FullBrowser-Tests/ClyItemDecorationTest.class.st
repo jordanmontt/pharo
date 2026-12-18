@@ -198,7 +198,6 @@ ClyItemDecorationTest >> testCritiqueRowHasTheIconOfItsSeverity [
 	| critique browserItem item cell |
 	critique := ReTrivialCritique for: ClyClass1FromP1Mock >> #tag1Method1 by: ReCodeCruftLeftInMethodsRule new.
 	browserItem := ClyBrowserItem named: #critique with: critique.
-	browserItem position: 1.
 	critique class decorateBrowserItem: browserItem by: ClyCriticBrowserPlugin new.
 	item := ClyDataSourceItem new browserItem: browserItem.
 	cell := self cellOfItem: item decoratedBy: ClyCritiquesTableDecorator.

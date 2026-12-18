@@ -87,6 +87,7 @@ ClyCriticDecorator >> createCriticView [
 		vResizing: #rigid;
 		borderWidth: 4;
 		borderColor: browserTool containerTab backgroundColor.
+	criticView alternateRowsColor.
 	criticView height: 50
 ]
 

@@ -187,6 +187,12 @@ ClyQueryViewMorph >> allowsDeselection: aBool [
 	table allowsDeselection: aBool
 ]
 
+{ #category : 'initialization' }
+ClyQueryViewMorph >> alternateRowsColor [
+
+	table alternateRowsColor: true
+]
+
 { #category : 'testing' }
 ClyQueryViewMorph >> areItemsLoaded [
 	^(self dataSource hasMetaProperty: ClyBackgroundProcessingTag) not
