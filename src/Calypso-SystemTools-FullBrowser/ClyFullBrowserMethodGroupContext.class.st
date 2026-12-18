@@ -45,6 +45,13 @@ ClyFullBrowserMethodGroupContext >> isFullBrowserMethodGroupContext [
 	^ true
 ]
 
+{ #category : 'navigation' }
+ClyFullBrowserMethodGroupContext >> restrictMethodVisibilityBy: aClassScope [
+	"The visibility checkboxes of my row ask me, so that they never keep the browser"
+
+	tool restrictMethodVisibilityBy: aClassScope
+]
+
 { #category : 'selection-method groups' }
 ClyFullBrowserMethodGroupContext >> selectedMethodGroupItems [
 	^selectedItems

@@ -1,7 +1,7 @@
 Extension { #name : 'ClyFullVisibilityLevel' }
 
 { #category : '*Calypso-SystemTools-Core' }
-ClyFullVisibilityLevel >> decorateMethodGroupTableCell: aRowDecoration of: groupItem [
+ClyFullVisibilityLevel >> decorateMethodGroupTableCell: aRowDecoration inContext: itemContext [
 	aRowDecoration addExtraIcon: #hierarchy.
-	aRowDecoration addExtraCheckbox: (ClyMethodVisibilityCheckbox for: groupItem browser level: self)
+	aRowDecoration addExtraCheckbox: (ClyMethodVisibilityCheckbox for: itemContext level: self)
 ]

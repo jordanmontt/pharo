@@ -1,5 +1,5 @@
 "
-I am the checkbox that shows or hides the methods of a superclass in the method pane of the full browser, without drawing it. I am checked when my visibility level is active. Checking or unchecking me gives the browser the class scope of my level, toggled.
+I am the checkbox that shows or hides the methods of a superclass in the method pane of the full browser, without drawing it. I am checked when my visibility level is active. Checking or unchecking me gives the context of my row the class scope of my level, toggled, and the context gives it to its browser.
 
 A row description holds me, and each UI draws me as its own checkbox.
 "
@@ -7,8 +7,8 @@ Class {
 	#name : 'ClyMethodVisibilityCheckbox',
 	#superclass : 'Object',
 	#instVars : [
-		'browser',
-		'visibilityLevel'
+		'visibilityLevel',
+		'context'
 	],
 	#category : 'Calypso-SystemTools-FullBrowser-UI',
 	#package : 'Calypso-SystemTools-FullBrowser',
@@ -16,15 +16,10 @@ Class {
 }
 
 { #category : 'instance creation' }
-ClyMethodVisibilityCheckbox class >> for: aBrowser level: aMethodVisibilityLevel [
+ClyMethodVisibilityCheckbox class >> for: anItemContext level: aMethodVisibilityLevel [
 	^self new
-		browser: aBrowser;
+		context: anItemContext;
 		visibilityLevel: aMethodVisibilityLevel
-]
-
-{ #category : 'initialization' }
-ClyMethodVisibilityCheckbox >> browser: anObject [
-	browser := anObject
 ]
 
 { #category : 'controlling' }
@@ -35,7 +30,12 @@ ClyMethodVisibilityCheckbox >> checked: aBoolean [
 
 	newScope := visibilityLevel toggleScope.
 	newScope isBasedOnEmptyBasis ifFalse: [
-		browser restrictMethodVisibilityBy: newScope]
+		context restrictMethodVisibilityBy: newScope]
+]
+
+{ #category : 'initialization' }
+ClyMethodVisibilityCheckbox >> context: anItemContext [
+	context := anItemContext
 ]
 
 { #category : 'testing' }

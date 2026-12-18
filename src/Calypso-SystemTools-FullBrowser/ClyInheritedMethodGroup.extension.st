@@ -15,5 +15,5 @@ ClyInheritedMethodGroup >> decorateTableCell: aRowDecoration inContext: itemCont
 	super decorateTableCell: aRowDecoration inContext: itemContext.
 
 	visibilityLevels do: [ :each |
-		each decorateMethodGroupTableCell: aRowDecoration of: itemContext lastSelectedItem ]
+		each decorateMethodGroupTableCell: aRowDecoration inContext: itemContext ]
 ]
