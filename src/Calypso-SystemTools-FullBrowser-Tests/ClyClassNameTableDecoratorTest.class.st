@@ -27,7 +27,7 @@ ClyClassNameTableDecoratorTest >> testClassHasItsFullNameWhenSeveralPackagesAreS
 ]
 
 { #category : 'tests' }
-ClyClassNameTableDecoratorTest >> testClassKeepsItsNameWhenOnePackageIsSelected [
+ClyClassNameTableDecoratorTest >> testClassHasNoTextWhenOnePackageIsSelected [
 	| decoration |
 	decoration := self decorationOfClass: ClyClass1FromP1Mock inPackages: { ClyClass1FromP1Mock package }.
 	self deny: decoration hasText
