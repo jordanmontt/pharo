@@ -44,7 +44,7 @@ ClyMethodVisibilityCheckboxTest >> restrictMethodVisibilityBy: aClassScope [
 ]
 
 { #category : 'helpers' }
-ClyMethodVisibilityCheckboxTest >> scopeOf: classes [
+ClyMethodVisibilityCheckboxTest >> scopeShowingMethodsOf: classes [
 
 	^ ClyClassScope ofAll: classes in: ClyNavigationEnvironment currentImage
 ]
@@ -59,15 +59,17 @@ ClyMethodVisibilityCheckboxTest >> setUp [
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testCheckingAgainChangesNothing [
 	| checkbox |
-	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
+	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
 	checkbox checked: true.
 	self assertEmpty: restrictedScopes
 ]
 
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testCheckingShowsTheSuperclassMethods [
+	"I play the browser of the checkbox: checkboxShowing:in: gives it a context whose browser is me, and the checkbox gives that context the scope to show. My restrictMethodVisibilityBy: keeps each scope it is given in restrictedScopes"
+
 	| checkbox |
-	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock }).
+	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock }).
 	checkbox checked: true.
 	self assert: restrictedScopes size equals: 1.
 	self assert: (restrictedScopes first includesClass: ClyClass1FromP1Mock)
@@ -76,7 +78,7 @@ ClyMethodVisibilityCheckboxTest >> testCheckingShowsTheSuperclassMethods [
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testInheritedMethodsRowHasACheckboxThatShowsThem [
 	| group decoration |
-	group := ClyInheritedMethodGroup withMethodsInheritedFrom: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock }).
+	group := ClyInheritedMethodGroup withMethodsInheritedFrom: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock }).
 	decoration := ClyRowDecoration new.
 	group decorateTableCell: decoration inContext: (self contextOfRowOf: group).
 	decoration extraCheckboxes first checked: true.
@@ -86,21 +88,21 @@ ClyMethodVisibilityCheckboxTest >> testInheritedMethodsRowHasACheckboxThatShowsT
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testIsCheckedWhenTheSuperclassMethodsAreShown [
 	| checkbox |
-	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
+	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
 	self assert: checkbox isChecked
 ]
 
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testIsNotCheckedWhenTheSuperclassMethodsAreHidden [
 	| checkbox |
-	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock }).
+	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock }).
 	self deny: checkbox isChecked
 ]
 
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testSuperclassRowHasACheckboxThatShowsItsMethods [
 	| level decoration |
-	level := ClySuperclassVisibilityLevel of: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock }) toShow: ClyClass1FromP1Mock.
+	level := ClySuperclassVisibilityLevel of: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock }) toShow: ClyClass1FromP1Mock.
 	decoration := ClyRowDecoration new.
 	level decorateMethodGroupTableCell: decoration inContext: (ClyFullBrowserMethodGroupContext for: self).
 	decoration definitionCheckbox checked: true.
@@ -110,7 +112,7 @@ ClyMethodVisibilityCheckboxTest >> testSuperclassRowHasACheckboxThatShowsItsMeth
 { #category : 'tests' }
 ClyMethodVisibilityCheckboxTest >> testUncheckingHidesTheSuperclassMethods [
 	| checkbox |
-	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
+	checkbox := self checkboxShowing: ClyClass1FromP1Mock in: (self scopeShowingMethodsOf: { ClySubclassN1OfClass1FromP1Mock. ClyClass1FromP1Mock }).
 	checkbox checked: false.
 	self assert: restrictedScopes size equals: 1.
 	self deny: (restrictedScopes first includesClass: ClyClass1FromP1Mock)
