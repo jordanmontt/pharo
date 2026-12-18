@@ -13,6 +13,7 @@ Class {
 ClyFullBrowserClassContext class >> calypsoSystemToolsFullBrowserCommandsIn: aCommandMap [
 
 	<calypsoCommands>
+	aCommandMap tableDecorators add: ClyClassNameTableDecorator.
 	(aCommandMap toolbar group: ClyClassHierarchyToolbarGroup) addAllConcreteSubclassesOf: ClySwitchClassViewModeCommand.
 	(aCommandMap toolbar group: ClyMetaLevelToolbarGroup)
 		add: ClySwitchToClassSideCommand order: 2;

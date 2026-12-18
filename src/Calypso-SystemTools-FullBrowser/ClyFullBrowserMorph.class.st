@@ -492,7 +492,7 @@ ClyFullBrowserMorph >> newClassView [
 	^ self newNavigationView
 		displayMainColumnBy: [ :cell :item |
 			cell useFullIndentation.
-			self specifyClassItemNameOn: cell label for: item browserItem];
+			cell label contents: item name ];
 		enableFilter;
 		enableCollapsingOfPreexpandedItems;
 		requestNavigationBy: #classSelectionChanged
@@ -764,19 +764,6 @@ ClyFullBrowserMorph >> silentlySelectPackageOfSelectedClass [
 ClyFullBrowserMorph >> snapshotState [
 
 	^ClyFullBrowserState of: self
-]
-
-{ #category : 'private' }
-ClyFullBrowserMorph >> specifyClassItemNameOn: nameMorph for: classItem [
-	| definition |
-	nameMorph contents: classItem name.
-
-	definition := classItem systemDefinition.
-
-	self packageSelection isMultipleSelected ifTrue: [
-		nameMorph contents: (definition printFullNameOf: classItem)].
-	(self isPackagePartOfSelection: definition definingPackage)
-		ifFalse: [nameMorph color: self theme classExtensionColor]
 ]
 
 { #category : 'private' }
